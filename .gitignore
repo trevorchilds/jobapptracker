@@ -1,0 +1,8 @@
+.venv/
+.pycache/
+.pytest_cache/
+credentials.json
+token.json
+.manual_rows.json
+.row_overrides.json
+.trashed_rows.json

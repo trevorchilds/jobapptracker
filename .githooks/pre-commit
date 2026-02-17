@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+if [[ ! -d ".venv" ]]; then
+  echo "[pre-commit] Missing .venv. Create it and install deps first."
+  exit 1
+fi
+
+if [[ ! -f "requirements-dev.txt" ]]; then
+  echo "[pre-commit] Missing requirements-dev.txt"
+  exit 1
+fi
+
+. .venv/bin/activate
+pytest -q
